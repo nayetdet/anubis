@@ -4,7 +4,6 @@ services:
       context: ./docker/caddy
       dockerfile: Dockerfile
     image: local/caddy
-    pull_policy: build
     container_name: caddy
     depends_on:
       anubis:
@@ -27,7 +26,6 @@ services:
       context: ./docker/anubis
       dockerfile: Dockerfile
     image: local/anubis
-    pull_policy: build
     container_name: anubis
     init: true
     cap_drop:
