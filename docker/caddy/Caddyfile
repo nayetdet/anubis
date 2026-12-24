@@ -1,0 +1,11 @@
+{
+	email {$ACME_EMAIL}
+}
+
+{$DOMAIN} {
+	reverse_proxy anubis:8923 {
+		header_up X-Real-IP {remote_host}
+		header_up X-Http-Version {http.request.proto}
+		header_up X-TLS-SNI-Name {http.request.tls.server_name}
+	}
+}

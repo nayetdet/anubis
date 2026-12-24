@@ -1,0 +1,73 @@
+services:
+  caddy:
+    build:
+      context: ./docker/caddy
+      dockerfile: Dockerfile
+    image: caddy:local
+    container_name: caddy
+    depends_on:
+      anubis:
+        condition: service_healthy
+        restart: true
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      DOMAIN: "${DOMAIN:?}"
+      ACME_EMAIL: "${ACME_EMAIL:?}"
+    volumes:
+      - caddy_data:/data
+      - caddy_config:/config
+    restart: unless-stopped
+
+  anubis:
+    build:
+      context: ./docker/anubis
+      dockerfile: Dockerfile
+    image: anubis:local
+    container_name: anubis
+    init: true
+    user: "1000:1000"
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    depends_on:
+      demo:
+        condition: service_healthy
+        restart: true
+    environment:
+      BIND: ":8923"
+      TARGET: "http://demo:80"
+      POLICY_FNAME: /etc/anubis/botPolicies.yaml
+      ED25519_PRIVATE_KEY_HEX: "${ANUBIS_PRIVATE_KEY:?}"
+      COOKIE_SECURE: "true"
+      COOKIE_HTTP_ONLY: "true"
+      COOKIE_SAME_SITE: "Lax"
+      SLOG_LEVEL: "INFO"
+    volumes:
+      - anubis_data:/data
+    healthcheck:
+      test: ["CMD", "anubis", "--healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
+    restart: unless-stopped
+
+  demo:
+    image: nginx:alpine
+    container_name: demo
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    restart: unless-stopped
+
+volumes:
+  anubis_data:
+  caddy_data:
+  caddy_config:
