@@ -33,6 +33,5 @@ metrics:
   network: tcp
 
 store:
-  backend: bbolt
-  parameters:
-    path: /data/anubis.bdb
+  backend: memory
+  parameters: {}

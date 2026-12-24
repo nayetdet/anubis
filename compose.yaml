@@ -30,7 +30,6 @@ services:
     pull_policy: build
     container_name: anubis
     init: true
-    user: "1000:1000"
     cap_drop:
       - ALL
     security_opt:
@@ -43,13 +42,10 @@ services:
       BIND: ":8923"
       TARGET: "http://demo:80"
       POLICY_FNAME: /etc/anubis/botPolicies.yaml
-      ED25519_PRIVATE_KEY_HEX: "${ANUBIS_PRIVATE_KEY:?}"
       COOKIE_SECURE: "true"
       COOKIE_HTTP_ONLY: "true"
       COOKIE_SAME_SITE: "Lax"
       SLOG_LEVEL: "INFO"
-    volumes:
-      - anubis_data:/data
     healthcheck:
       test: ["CMD", "anubis", "--healthcheck"]
       interval: 30s
@@ -70,6 +66,5 @@ services:
     restart: unless-stopped
 
 volumes:
-  anubis_data:
   caddy_data:
   caddy_config:
