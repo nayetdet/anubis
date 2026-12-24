@@ -3,7 +3,8 @@ services:
     build:
       context: ./docker/caddy
       dockerfile: Dockerfile
-    image: caddy:local
+    image: local/anubis
+    pull_policy: build
     container_name: caddy
     depends_on:
       anubis:
@@ -25,7 +26,8 @@ services:
     build:
       context: ./docker/anubis
       dockerfile: Dockerfile
-    image: anubis:local
+    image: local/anubis
+    pull_policy: build
     container_name: anubis
     init: true
     user: "1000:1000"
