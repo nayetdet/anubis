@@ -2,6 +2,8 @@
 
 A hands-on project for exploring how Anubis evaluates incoming web requests, challenges suspicious clients, and helps protect an application from unwanted traffic.
 
+![Anubis challenge screen](assets/anubis-challenge.png)
+
 ## Start
 
 ```sh
