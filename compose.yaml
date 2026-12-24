@@ -42,6 +42,7 @@ services:
       BIND: ":8923"
       TARGET: "http://demo:80"
       POLICY_FNAME: /etc/anubis/botPolicies.yaml
+      REDIRECT_DOMAINS: "${DOMAIN:?}"
       COOKIE_SECURE: "true"
       COOKIE_HTTP_ONLY: "true"
       COOKIE_SAME_SITE: "Lax"

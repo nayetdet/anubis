@@ -11,7 +11,7 @@ bots:
       Mozilla|Opera
     action: WEIGH
     weight:
-      adjust: 10
+      adjust: 20
 
 dnsbl: false
 
